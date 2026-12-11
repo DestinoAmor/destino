@@ -1,0 +1,64 @@
+name: Build & Deploy Cyber Jinling 2099
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cyber-jinling-2099/**'
+      - '.github/workflows/deploy-cyber-jinling.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cyber-jinling-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: cyber-jinling-2099/package-lock.json
+
+      - name: Install dependencies
+        working-directory: cyber-jinling-2099
+        run: npm install --no-audit --no-fund
+
+      - name: Verify project sources
+        working-directory: cyber-jinling-2099
+        run: npm run check
+
+      - name: Build single-file game
+        working-directory: cyber-jinling-2099
+        run: npm run build
+
+      - name: Prepare downloadable single-file HTML
+        working-directory: cyber-jinling-2099
+        run: cp dist/index.html dist/Cyber_Jinling_2099_SingleFile.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: cyber-jinling-2099/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
