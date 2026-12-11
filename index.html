@@ -1,84 +1,96 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#d9d1c0"><title>金陵旧梦｜民国南京城三维复原</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#c9c0ad"><title>金陵旧梦｜1930年代南京城市模型</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d9d1c0;color:#302c25;font-family:"Noto Serif SC","Songti SC",serif}#view{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-header{position:fixed;z-index:4;top:0;left:0;right:0;padding:18px 22px;display:flex;justify-content:space-between;pointer-events:none}.brand,.meta,#caption,.panel,.tool{background:#f2ecdfed;box-shadow:0 4px 18px #55472a20}.brand{border-left:3px solid #9b4434;padding:9px 15px}.brand small{display:block;font:10px sans-serif;letter-spacing:.2em;color:#8b5a45}.brand strong{display:block;font-size:22px;letter-spacing:.12em;margin-top:4px}.meta{padding:9px 12px;font:11px/1.8 sans-serif;text-align:right;color:#61594c}
-.panel{position:fixed;z-index:5;left:18px;top:112px;width:220px;max-height:calc(100vh - 145px);overflow:auto;border:1px solid #b9ad98;padding:13px}.panel h3{font-size:14px;margin:0 0 8px;border-bottom:1px solid #c9bda8;padding-bottom:8px}.place{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #ddd3c2;padding:8px 4px;color:#423b31;font:12px inherit;cursor:pointer}.place span{display:block;font:10px sans-serif;color:#8a7b68;margin-top:2px}.place.active{color:#9b4434;background:#e9dfcf}
-#caption{position:fixed;z-index:5;left:18px;bottom:18px;max-width:min(440px,calc(100vw - 36px));border-top:2px solid #9b4434;padding:10px 14px}#caption strong{font-size:14px}#caption p{font:11px/1.7 sans-serif;color:#6e6456;margin:4px 0 0}.controls{position:fixed;z-index:5;right:18px;bottom:18px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:48vw}.tool{border:1px solid #a99b84;color:#51483a;padding:9px 12px;font:11px sans-serif;cursor:pointer}
-#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#ded6c5;font:13px sans-serif;letter-spacing:.12em}
-@media(max-width:700px){header{padding:10px}.brand strong{font-size:18px}.meta{font-size:9px}.panel{top:91px;left:8px;width:145px;padding:8px;max-height:55vh}.panel h3{font-size:12px}.place{font-size:11px;padding:6px 2px}.place span{font-size:9px}#caption{left:8px;bottom:8px;max-width:calc(100vw - 16px);padding:8px 10px}.controls{right:8px;bottom:94px;max-width:42vw}.tool{padding:8px;font-size:10px}}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
-<body><div id="loading">正在铺开金陵旧城图……</div><div id="view"></div>
-<header><div class="brand"><small>REPUBLIC OF CHINA · CAPITAL CITY · CIRCA 1930s</small><strong>金陵旧梦 · 民国南京</strong></div><div class="meta">南京特别市 · 首都时期<br>约 1930—1937 年 · 示意复原模型</div></header>
-<aside class="panel"><h3>城中地标 · 点击定位</h3><div id="places"></div></aside>
-<div id="caption"><strong>金陵城全景</strong><p>以民国首都时期南京为蓝本，呈现城墙、水系、道路与重要建筑的相对空间关系。比例与部分街巷为艺术化复原。</p></div>
-<div class="controls"><button class="tool" id="home">全城视角</button><button class="tool" id="walls">城墙显隐</button><button class="tool" id="labels">地名显隐</button><button class="tool" id="top">俯视地图</button></div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#c9c0ad;color:#302b23;font-family:"Noto Serif SC","Songti SC",serif}#view{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;z-index:4;top:0;left:0;right:0;padding:20px 24px;display:flex;justify-content:space-between;pointer-events:none}.brand,.meta,.panel,#caption,.tool{background:#eee7d9ed;box-shadow:0 8px 30px #352b1d20;backdrop-filter:blur(9px)}.brand{border-left:3px solid #8c3f32;padding:10px 16px}.brand small{display:block;font:9px sans-serif;letter-spacing:.24em;color:#886c54}.brand strong{display:block;font-size:23px;letter-spacing:.13em;margin-top:5px}.meta{padding:10px 14px;font:10px/1.8 sans-serif;text-align:right;color:#665a49}
+.panel{position:fixed;z-index:5;left:20px;top:116px;width:205px;max-height:calc(100vh - 150px);overflow:auto;border:1px solid #b5a78f;padding:13px}.panel h3{font-size:13px;margin:0 0 8px;border-bottom:1px solid #c9bda8;padding-bottom:9px;letter-spacing:.08em}.place{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #d8cebd;padding:8px 5px;color:#423a2f;font:12px "Noto Serif SC",serif;cursor:pointer}.place span{display:block;font:9px sans-serif;color:#8a7b68;margin-top:3px}.place.active{color:#963f30;background:#e4d9c8}
+#caption{position:fixed;z-index:5;left:20px;bottom:20px;max-width:min(470px,calc(100vw - 40px));border-top:2px solid #8c3f32;padding:11px 15px}#caption strong{font-size:14px}#caption p{font:11px/1.75 sans-serif;color:#6e6456;margin:5px 0 0}.controls{position:fixed;z-index:5;right:20px;bottom:20px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:48vw}.tool{border:1px solid #aa9b83;color:#51483a;padding:10px 13px;font:10px sans-serif;cursor:pointer}.tool:active{background:#d7c9b2}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#d8cfbd;font:12px sans-serif;letter-spacing:.16em}
+@media(max-width:700px){header{padding:9px}.brand{padding:8px 10px}.brand strong{font-size:17px}.brand small{font-size:7px}.meta{font-size:8px;padding:7px}.panel{top:88px;left:8px;width:145px;padding:8px;max-height:48vh}.panel h3{font-size:11px}.place{font-size:10px;padding:6px 2px}.place span{font-size:8px}#caption{left:8px;bottom:8px;max-width:calc(100vw - 16px);padding:8px 10px}.controls{right:8px;bottom:92px;max-width:45vw}.tool{padding:8px;font-size:9px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
+<body><div id="loading">正在重建金陵城市肌理……</div><div id="view"></div>
+<header><div class="brand"><small>NANKING · CAPITAL OF REPUBLIC OF CHINA · 1930s</small><strong>金陵旧梦 · 民国南京</strong></div><div class="meta">南京特别市 · 首都时期<br>1930—1937 · 城市艺术化复原模型</div></header>
+<aside class="panel"><h3>城市漫游 · 选择区域</h3><div id="places"></div></aside>
+<div id="caption"><strong>金陵城全景</strong><p>以民国首都时期南京为蓝本，重建城墙、道路、水系、街区与代表性建筑。城市肌理为研究性示意，非测绘级复原。</p></div>
+<div class="controls"><button class="tool" id="home">全城视角</button><button class="tool" id="walls">城墙显隐</button><button class="tool" id="labels">地名显隐</button><button class="tool" id="top">城市总图</button></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d1c0);scene.fog=new THREE.Fog(0xd9d1c0,105,205);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,400);camera.position.set(66,68,78);
-const renderer=new THREE.WebGLRenderer({antialias:innerWidth>700});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=innerWidth>700;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.querySelector('#view').appendChild(renderer.domElement);
-const labelRenderer=new CSS2DRenderer();labelRenderer.setSize(innerWidth,innerHeight);labelRenderer.domElement.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';document.querySelector('#view').appendChild(labelRenderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=22;controls.maxDistance=155;controls.maxPolarAngle=Math.PI*.49;
-scene.add(new THREE.HemisphereLight(0xfff5df,0x817765,2));const sun=new THREE.DirectionalLight(0xffedcf,2.15);sun.position.set(-45,85,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=95;sun.shadow.camera.bottom=-95;scene.add(sun);
-const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.88});const ground=M(0xb8ad97),water=new THREE.MeshStandardMaterial({color:0x829b9a,roughness:.35}),wallmat=M(0xb7a78b),roadmat=M(0x827c70),roof=M(0x665c4e),tile=M(0x756b5d),plaster=M(0xd4c7ae),brick=M(0xa68e73),stone=M(0xbdb19a),dark=M(0x514c43),red=M(0x8d4637),green=M(0x65745d),earth=M(0x9f967f);
-const labels=[];function label(txt,x,y,z){const div=document.createElement('div');div.textContent=txt;div.style.cssText='padding:3px 6px;background:#f0e8d8df;border:1px solid #9c8c73;color:#514535;font:12px "Noto Serif SC",serif;white-space:nowrap;box-shadow:0 2px 6px #55472a22';const o=new CSS2DObject(div);o.position.set(x,y,z);scene.add(o);labels.push(o);return o}
-function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-function plane(w,d,m,x,y,z){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),m);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);scene.add(o);return o}
-plane(150,140,ground,0,-.25,0);
-function waterPoly(points){const s=new THREE.Shape();points.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();const o=new THREE.Mesh(new THREE.ShapeGeometry(s),water);o.rotation.x=-Math.PI/2;o.position.y=.025;scene.add(o)}
-// 玄武湖、秦淮河与城北水系（空间关系示意）
-waterPoly([[20,-53],[43,-52],[54,-42],[52,-25],[43,-19],[28,-22],[20,-31]]);
-waterPoly([[-42,25],[-28,18],[-13,19],[2,15],[16,17],[30,13],[47,17],[52,24],[42,28],[24,25],[5,29],[-14,30],[-30,32]]);
-waterPoly([[-51,50],[-48,37],[-39,30],[-29,33],[-26,44],[-32,55]]);
-// 明城墙轮廓及城门
-const wallGroup=new THREE.Group();scene.add(wallGroup);const wallPts=[[-44,-34],[31,-34],[42,-20],[42,26],[28,43],[-34,43],[-47,28],[-47,-18]];
-function wallSeg(a,b){const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),o=new THREE.Mesh(new THREE.BoxGeometry(len,2.25,1.15),wallmat);o.position.set((a[0]+b[0])/2,1.125,(a[1]+b[1])/2);o.rotation.y=Math.atan2(-dz,dx);o.castShadow=true;wallGroup.add(o);for(let t=4;t<len-1;t+=4){const x=a[0]+dx*t/len,z=a[1]+dz*t/len;const mer=new THREE.Mesh(new THREE.BoxGeometry(.55,.65,1.45),stone);mer.position.set(x,2.55,z);wallGroup.add(mer)}}
-for(let i=0;i<wallPts.length;i++)wallSeg(wallPts[i],wallPts[(i+1)%wallPts.length]);
-function gate(x,z,name){box(7,3.5,3.4,brick,x,0,z);box(7.8,.55,4.2,roof,x,3.5,z);box(5.4,2.8,2.8,plaster,x,4.05,z);box(6.5,.55,4,roof,x,6.85,z);box(2.3,1.4,2.3,red,x,7.4,z);for(let k=-2;k<=2;k++)box(.12,1.6,.12,dark,x+k*1.15,4.8,z-1.46);label(name,x,10,z)}
-gate(-3,-34,'中华门');gate(42,1,'中山门');gate(-46,6,'挹江门');
-// 民国时期的道路骨架：中山大道、东西向干道与老城街巷
-function road(x1,z1,x2,z2,w=1.25){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),o=plane(len,w,roadmat,(x1+x2)/2,.012,(z1+z2)/2);o.rotation.y=-Math.atan2(dz,dx)}
-road(-39,0,38,0,2.2);road(0,-33,0,42,2.35);road(15,-32,15,40,1.35);road(-30,-30,-30,40,1.2);road(-40,20,40,20,1.2);road(-40,-17,40,-17,1.1);road(-38,34,35,34,1.1);road(-35,-27,35,-27,1.1);
-for(let x=-35;x<=35;x+=9)road(x,-29,x,38,.42);for(let z=-27;z<=37;z+=9)road(-40,z,39,z,.42);
-// 行道树
-function tree(x,z,s=.8){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.1*s,.16*s,1*s,6),M(0x6e5b43));trunk.position.set(x,.5*s,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(.68*s,8,7),green);crown.position.set(x,1.25*s,z);crown.scale.y=1.25;scene.add(crown)}
-for(let x=-37;x<39;x+=3.4){tree(x,1.8,.72);tree(x,-2.1,.72)}for(let z=-29;z<40;z+=3.5){tree(2.2,z,.72);tree(-2.2,z,.72)}
-// 老城民居：粉墙、灰瓦、院落式屋顶
-function house(x,z,w=2.2,d=2.1,h=2.2,kind=0){box(w,h,d,kind?brick:plaster,x,0,z);box(w+.18,.2,d+.18,roof,x,h,z);const g=new THREE.ConeGeometry(Math.max(w,d)*.77,.8,4);g.rotateY(Math.PI/4);const r=new THREE.Mesh(g,kind?red:tile);r.position.set(x,h+.42,z);r.scale.set(1,.72,d/Math.max(w,d));r.castShadow=true;scene.add(r);for(let xx=-w/2+.4;xx<w/2;xx+=.85)box(.27,.48,.05,dark,x+xx,.8,z-d/2-.025)}
-let seed=1937;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-for(let gx=-38;gx<=38;gx+=4.2)for(let gz=-30;gz<=40;gz+=4.4){if(Math.abs(gx)<3.8||Math.abs(gz)<3.4||Math.abs(gx-15)<1.5||Math.abs(gx+30)<1.4||(gx>20&&gz>18))continue;house(gx+(rand()-.5)*1.1,gz+(rand()-.5)*1.1,2+rand()*1.1,1.9+rand()*.8,1.5+rand()*2.2,rand()>.8?1:0)}
-// 近代公共建筑：对称立面、柱廊、台基、檐口
-function civic(x,z,w,d,h,name){box(w,h,d,plaster,x,0,z);box(w+1,.5,d+1,stone,x,0,z);box(w+.45,.42,d+.45,stone,x,h,z);for(let xx=-w/2+1;xx<w/2;xx+=2){box(.22,h-.8,.25,stone,x+xx,.4,z-d/2-.13);box(.55,.16,.35,stone,x+xx,h-.4,z-d/2-.22)}for(let xx=-w/2+1;xx<w/2;xx+=1.3)box(.48,.75,.08,dark,x+xx,1.2,z-d/2-.18);box(w*.7,.8,d*.7,roof,x,h+.45,z);label(name,x,h+2,z)}
-function chineseHall(x,z,w,d,h,name){box(w,h,d,brick,x,0,z);box(w+.8,.35,d+.8,roof,x,h,z);const r=new THREE.ConeGeometry(w*.75,1.3,4);const mesh=new THREE.Mesh(r,roof);mesh.rotation.y=Math.PI/4;mesh.position.set(x,h+.65,z);mesh.scale.z=d/w;scene.add(mesh);box(.4,h*.65,.12,red,x,.4,z-d/2-.1);label(name,x,h+2,z)}
-// 总统府、鼓楼、下关铁路站、新街口
-civic(20,8,11,8,6,'国民政府旧址');box(2.1,2.4,.35,red,20,2.1,3.75);
-civic(-5,18,5.5,5,4,'鼓楼');box(3.6,2.5,3.6,brick,-5,4,18);box(4.8,.4,4.8,roof,-5,6.5,18);box(2.8,1.3,2.8,roof,-5,6.9,18);
-plane(7,7,earth,0,.04,0);const marker=new THREE.Mesh(new THREE.CylinderGeometry(.25,.55,4.5,8),stone);marker.position.set(0,2.3,0);scene.add(marker);label('新街口',0,6,0);
-civic(-8,48,13,6,4,'下关铁路站');
-// 夫子庙、江南贡院、文德桥与秦淮河
-chineseHall(28,-24,8,5,3.5,'夫子庙');chineseHall(37,-24,5,4,2.8,'江南贡院');chineseHall(20,-26,4,4,2.5,'文德桥');
-// 中山陵与紫金山（城外东侧）
-const hill=new THREE.Mesh(new THREE.ConeGeometry(13,9,10),earth);hill.position.set(54,4.2,37);scene.add(hill);civic(53,31,8,5,4,'中山陵');for(let i=0;i<7;i++)box(7-i*.75,.35,2.6,stone,53,4.5+i*.42,25-i*.2);
-for(let i=0;i<30;i++){tree(25+rand()*24,-48+rand()*25,.85+rand()*.5);tree(-42+rand()*16,32+rand()*20,.8)}
-// 地标镜头、说明
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xc9c0ad);scene.fog=new THREE.Fog(0xc9c0ad,125,245);
+const camera=new THREE.PerspectiveCamera(39,innerWidth/innerHeight,.1,500);camera.position.set(83,83,102);
+const renderer=new THREE.WebGLRenderer({antialias:innerWidth>700});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;document.querySelector('#view').appendChild(renderer.domElement);
+const lr=new CSS2DRenderer();lr.setSize(innerWidth,innerHeight);lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';document.querySelector('#view').appendChild(lr.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=20;controls.maxDistance=190;controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight(0xfff3dc,0x6f6859,2.0));const sun=new THREE.DirectionalLight(0xffe4bd,2.25);sun.position.set(-65,105,65);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-115;sun.shadow.camera.right=115;sun.shadow.camera.top=115;sun.shadow.camera.bottom=-115;scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9});const M={soil:mat(0xb9ad96),water:new THREE.MeshStandardMaterial({color:0x829b99,roughness:.3,metalness:.08}),wall:mat(0xa99a7f),road:mat(0x807a6d),stone:mat(0xb9ad98),brick:mat(0xa58b70),plaster:mat(0xd9cbb1),cream:mat(0xe0d5bf),roof:mat(0x61594f),tile:mat(0x777064),dark:mat(0x49443d),red:mat(0x8c4637),green:mat(0x63735b),tree:mat(0x788066),earth:mat(0x9c927d),window:mat(0x4c514c),gold:mat(0xb39a6b)};
+const labels=[],wallGroup=new THREE.Group(),city=new THREE.Group(),landmarks=new THREE.Group();scene.add(wallGroup,city,landmarks);
+function mesh(g,m,x,y,z,parent=city){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function box(w,h,d,m,x,y,z,parent=city){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y+h/2,z,parent)}
+function ground(w,d,m,x,z){const o=mesh(new THREE.PlaneGeometry(w,d),m,x,-.2,z);o.rotation.x=-Math.PI/2;return o}
+ground(205,190,M.soil,0,0);
+function label(t,x,y,z){const e=document.createElement('div');e.textContent=t;e.style.cssText='padding:4px 7px;background:#eee6d6e8;border:1px solid #9b8b72;color:#4c4031;font:11px "Noto Serif SC",serif;white-space:nowrap;box-shadow:0 2px 8px #34291d25';const o=new CSS2DObject(e);o.position.set(x,y,z);scene.add(o);labels.push(o)}
+function polyWater(points){const s=new THREE.Shape();points.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();const o=mesh(new THREE.ShapeGeometry(s),M.water,0,.02,0);o.rotation.x=-Math.PI/2}
+polyWater([[22,-52],[45,-51],[57,-42],[56,-24],[47,-17],[30,-19],[20,-30]]);
+polyWater([[-55,25],[-39,20],[-23,17],[-7,15],[10,17],[25,13],[43,16],[54,22],[46,28],[28,25],[9,29],[-12,31],[-34,32],[-49,30]]);
+polyWater([[-57,53],[-53,39],[-43,30],[-32,32],[-27,43],[-34,57]]);
+// 城墙：分段城垣、垛口、台基
+const wp=[[-47,-37],[30,-37],[45,-22],[45,25],[29,46],[-36,46],[-52,28],[-52,-18]];
+function wallSeg(a,b){const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),o=box(len,2.6,1.5,M.wall,(a[0]+b[0])/2,0,(a[1]+b[1])/2,wallGroup);o.rotation.y=Math.atan2(-dz,dx);for(let t=2.8;t<len-1;t+=2.8){const x=a[0]+dx*t/len,z=a[1]+dz*t/len;box(.5,.55,1.9,M.stone,x,2.6,z,wallGroup)}}
+for(let i=0;i<wp.length;i++)wallSeg(wp[i],wp[(i+1)%wp.length]);
+function gate(x,z,name,rot=0){const g=new THREE.Group();landmarks.add(g);g.position.set(x,0,z);g.rotation.y=rot;const add=(w,h,d,m,a,b,c)=>box(w,h,d,m,a,b,c,g);add(9,3.7,4,M.brick,0,0,0);add(10,.45,5,M.stone,0,3.7,0);add(7,2.8,3.7,M.plaster,0,4.1,0);add(8.2,.55,4.8,M.roof,0,6.8,0);add(5,1.4,3.8,M.red,0,7.35,0);add(2.3,3,.15,M.dark,0,1.1,-2.02);for(let i=-3;i<=3;i++)add(.14,1.5,.14,M.gold,i*1.05,4.5,-2.08);label(name,x,10,z)}
+gate(-3,-37,'中华门');gate(45,2,'中山门',Math.PI/2);gate(-52,5,'挹江门',Math.PI/2);
+// 道路系统
+function road(x1,z1,x2,z2,w=1.4,m=M.road){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),o=ground(len,w,m,(x1+x2)/2,(z1+z2)/2);o.rotation.z=0;o.rotation.y=-Math.atan2(dz,dx)}
+road(-44,0,43,0,2.6);road(0,-35,0,44,2.8);road(15,-34,15,43,1.7);road(-30,-34,-30,43,1.5);road(-46,20,43,20,1.5);road(-46,-18,43,-18,1.4);road(-43,34,40,34,1.4);road(-42,-28,40,-28,1.4);
+// 中山大道两侧路缘与灯柱
+for(let z=-31;z<40;z+=5){for(const x of [-1.9,1.9]){box(.18,.18,.18,M.stone,x,.05,z);box(.07,2,.07,M.dark,x,0,z);box(.5,.12,.5,M.gold,x,2,z)}}
+// 稳定随机数
+let seed=1937;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+// 细节建筑：墙体、檐口、坡屋顶、门窗、院墙
+function pitchedRoof(x,z,w,d,y,m,style=0){const h=Math.min(w,d)*(.35+style*.08);const shape=new THREE.Shape();shape.moveTo(-w/2,0);shape.lineTo(0,h);shape.lineTo(w/2,0);shape.lineTo(w/2,-.18);shape.lineTo(-w/2,-.18);shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false});const o=mesh(geo,m,x,y,z-d/2);o.rotation.y=Math.PI/2;o.scale.set(1,1,1);return o}
+function roofHip(x,z,w,d,y,m){const g=new THREE.BufferGeometry();const a=[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2],[0,Math.min(w,d)*.42,0]];const ix=[0,1,4,1,2,4,2,3,4,3,0,4,0,3,2,0,2,1];g.setAttribute('position',new THREE.Float32BufferAttribute(a.flat(),3));g.setIndex(ix);g.computeVertexNormals();const o=mesh(g,m,x,y,z);o.material.side=THREE.DoubleSide;return o}
+function house(x,z,w=3,d=2.8,h=2.5,kind=0){const wall=kind===1?M.brick:kind===2?M.cream:M.plaster;box(w,h,d,wall,x,0,z);box(w+.22,.18,d+.22,M.stone,x,h,z);roofHip(x,z,w+.5,d+.5,h+.15,kind===1?M.red:M.tile);for(let side of [-1,1]){for(let xx=-w/2+.45;xx<w/2-.2;xx+=.85){box(.38,.72,.08,M.window,x+xx,.85,z+side*(d/2+.045));box(.46,.08,.1,M.dark,x+xx,.85,z+side*(d/2+.1));box(.06,.8,.1,M.stone,x+xx-.22,.85,z+side*(d/2+.1));box(.06,.8,.1,M.stone,x+xx+.22,.85,z+side*(d/2+.1))}}}
+// 非规则街区：不同街巷宽度、院落留白、沿街商铺
+const blocks=[[-40,-25,-33,-20],[-27,-25,-18,-20],[-14,-25,-5,-20],[5,-25,12,-20],[19,-25,28,-20],[33,-25,41,-20],[-40,-14,-33,-5],[-27,-14,-18,-5],[-14,-14,-5,-5],[5,-14,12,-5],[19,-14,28,-5],[33,-14,41,-5],[-40,4,-33,15],[-27,4,-18,15],[-14,4,-5,15],[5,4,12,15],[30,4,41,15],[-40,23,-33,31],[-27,23,-18,31],[-14,23,-5,31],[5,23,12,31],[30,23,41,31]];
+for(const b of blocks){const [x1,z1,x2,z2]=b;const nx=Math.max(2,Math.round((x2-x1)/2.7)),nz=Math.max(2,Math.round((z2-z1)/2.7));for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){if(rnd()<.13)continue;const x=x1+(ix+.5)*(x2-x1)/nx+(rnd()-.5)*.65,z=z1+(iz+.5)*(z2-z1)/nz+(rnd()-.5)*.65;house(x,z,1.65+rnd()*1.25,1.5+rnd()*1.2,1.7+rnd()*2.2,rnd()>.84?1:0);}}
+function tree(x,z,s=1){const tr=mesh(new THREE.CylinderGeometry(.09*s,.15*s,1.15*s,7),M.brick,x,.57*s,z);const crown=mesh(new THREE.IcosahedronGeometry(.68*s,1),M.tree,x,1.35*s,z);crown.scale.y=1.25}
+for(let x=-43;x<43;x+=3.2){tree(x,2.6,.78);tree(x,-3,.78)}for(let z=-34;z<44;z+=3.8){tree(3.2,z,.78);tree(-3.2,z,.78)}
+// 近代建筑：台基、柱廊、窗洞、檐口与屋顶
+function civic(x,z,w,d,h,name,style=0){const g=new THREE.Group();landmarks.add(g);g.position.set(x,0,z);const add=(a,b,c,m,px,py,pz)=>box(a,b,c,m,px,py,pz,g);add(w,h,d,style?M.cream:M.plaster,0,0,0);add(w+1,.55,d+1,M.stone,0,0,0);add(w+.35,.3,d+.35,M.gold,0,h,0);for(let xx=-w/2+1;xx<w/2;xx+=Math.max(1.6,w/7)){add(.25,h-.65,.3,M.stone,xx,.35,-d/2-.16);add(.48,.15,.45,M.gold,xx,.35,-d/2-.25);add(.48,.15,.45,M.gold,xx,h-.1,-d/2-.25);add(.52,1.05,.08,M.window,xx,1.25,-d/2-.2);add(.62,.1,.12,M.stone,xx,1.8,-d/2-.25)}if(style===0){add(w*.72,.75,d*.72,M.roof,0,h+.4,0);add(w*.38,.6,d*.38,M.roof,0,h+1,0)}else{add(w+.7,.35,d+.7,M.roof,0,h+.2,0);roofHip(0,0,w*.75,d*.7,h+.55,M.tile)}label(name,x,h+2.6,z);return g}
+civic(21,8,13,9,7,'国民政府旧址',1);civic(-7,18,7,7,5,'鼓楼',0);civic(-10,51,15,7,4.5,'下关铁路站',1);
+// 新街口钟楼与环岛
+const ring=mesh(new THREE.CylinderGeometry(6,6,.18,48),M.stone,0,.05,0);const tower=civic(0,0,3.2,3.2,8,'新街口',0);box(2.4,2.2,2.4,M.brick,0,8,0,landmarks);box(3.1,.25,3.1,M.roof,0,10.2,0,landmarks);
+// 秦淮河沿岸街区、牌坊、庙宇、贡院
+function temple(x,z,w,d,h,name){const g=new THREE.Group();landmarks.add(g);g.position.set(x,0,z);const add=(a,b,c,m,px,py,pz)=>box(a,b,c,m,px,py,pz,g);add(w,h,d,M.brick,0,0,0);add(w+1,.35,d+1,M.stone,0,h,0);add(w+1.5,.5,d+1.5,M.roof,0,h+.2,0);add(w*.75,.55,d*.75,M.red,0,h+.7,0);roofHip(0,0,w*.9,d*.85,h+1,M.tile);for(let xx=-w/2+1;xx<w/2;xx+=1.4)add(.16,h*.8,.18,M.gold,xx,.2,-d/2-.2);label(name,x,h+3,z)}
+temple(29,-23,9,6,3.8,'夫子庙');temple(39,-24,6,5,3,'江南贡院');temple(19,-25,5,4,2.6,'文德桥');
+for(let x=14;x<45;x+=3.2){house(x,-30,2.4,2,2.3,1);house(x,-15,2.4,2,2.2,1)}
+// 玄武湖岸线、岛屿、亭榭与堤岸
+for(let i=0;i<5;i++){const x=25+i*5,z=-40+(i%2)*8;const isle=mesh(new THREE.CylinderGeometry(3.8,4.2,.45,12),M.earth,x,.12,z);for(let j=0;j<4;j++)tree(x-2+j*1.2,z+(j%2)*1.5,.8);if(i===2){temple(x,z,3.2,2.8,2.3,'湖畔亭榭')}}
+for(let z=-47;z<-20;z+=5){box(.5,.3,2.2,M.stone,20,.18,z);box(.5,.3,2.2,M.stone,56,.18,z)}
+// 紫金山地形与中山陵轴线
+const hill=mesh(new THREE.ConeGeometry(18,14,16),M.earth,58,6,38);hill.scale.set(1.5,1,1.1);for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,r=5+rnd()*19;tree(58+Math.cos(a)*r,38+Math.sin(a)*r,.65+rnd()*.55)}
+civic(58,29,10,7,5,'中山陵',1);for(let i=0;i<8;i++){box(8-i*.65,.35,2.8,M.stone,58,5.2+i*.42,19-i*.85,landmarks)}box(2.6,3.4,1.2,M.red,58,8,15,landmarks);label('紫金山',70,16,42);
+// 城外聚落、田地与通往城门的道路
+for(let i=0;i<65;i++){const x=-83+rnd()*27,z=-48+rnd()*105;if(Math.abs(z)<15)continue;house(x,z,2+rnd()*2,1.8+rnd()*1.8,1.4+rnd()*1.6,rnd()>.7?1:0)}
+road(-80,4,-52,4,2.5);road(45,2,70,2,2.5);road(-3,-37,-3,-68,2.2);
+for(let x=-90;x<90;x+=12)for(let z=-82;z<82;z+=13){if(rnd()>.65)tree(x+(rnd()-.5)*4,z+(rnd()-.5)*4,.6+rnd()*.5)}
+// 主要区域与镜头
 const places=[
-['全城','民国南京的城墙、湖泊、秦淮河与城市轴线',0,0,0],
-['玄武湖','城北湖泊与环湖园林，北侧连接城墙与城市门户',38,0,-37],
-['明城墙','南京旧城防御体系的轮廓与城门',-42,5,15],
-['下关铁路站','铁路与长江港埠方向的城市门户',-8,3,48],
-['鼓楼','城北至城市中心道路节点',-5,5,18],
-['新街口','民国时期逐渐形成的城市中心区域',0,3,0],
-['国民政府旧址','总统府一带的近代政治中心',20,4,8],
-['中华门','城南瓮城与城墙门户',-3,4,-34],
-['夫子庙','秦淮河畔的传统文化街区',28,3,-24],
-['中山陵','紫金山南麓的纪念建筑群',53,7,31]
+['全城总览','城墙、玄武湖、秦淮河、紫金山与城市道路骨架',0,0,0,100],
+['明城墙与城门','城垣、垛口、中华门与城门体系',-28,0,2,48],
+['玄武湖','城北湖泊、岛屿、堤岸与园林',39,0,-37,42],
+['下关铁路门户','铁路站房与通往城北的道路',-10,0,51,38],
+['鼓楼与老城街区','传统街巷、近代公共建筑与城市节点',-7,0,18,38],
+['新街口','道路交汇与近代商业中心意象',0,0,0,32],
+['国民政府旧址','近代政治建筑群与院落空间',21,0,8,35],
+['秦淮河与夫子庙','河道、沿岸街区、庙宇与贡院',30,0,-23,36],
+['中山陵与紫金山','山体、陵园轴线与纪念建筑群',58,0,30,52]
 ];
-const list=document.querySelector('#places');let active=0;function selectPlace(i){active=i;[...list.children].forEach((e,j)=>e.classList.toggle('active',j===i));const p=places[i];document.querySelector('#caption').innerHTML='<strong>'+p[0]+'</strong><p>'+p[1]+'</p>';controls.target.set(p[2],0,p[3]);const dir=new THREE.Vector3(1,.9,1).normalize();camera.position.copy(new THREE.Vector3(p[2],0,p[3]).addScaledVector(dir,i===0?100:35));}
-places.forEach((p,i)=>{const b=document.createElement('button');b.className='place'+(i===0?' active':'');b.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';b.onclick=()=>selectPlace(i);list.appendChild(b)});
-document.querySelector('#home').onclick=()=>selectPlace(0);let wallOn=true;document.querySelector('#walls').onclick=()=>{wallOn=!wallOn;wallGroup.visible=wallOn};let labelOn=true;document.querySelector('#labels').onclick=()=>{labelOn=!labelOn;labels.forEach(x=>x.visible=labelOn)};document.querySelector('#top').onclick=()=>{camera.position.set(0,112,.01);controls.target.set(0,0,0)};
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labelRenderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
-document.querySelector('#loading').remove();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);labelRenderer.render(scene,camera)}animate();
+const list=document.querySelector('#places');let active=0;function select(i){active=i;[...list.children].forEach((e,j)=>e.classList.toggle('active',i===j));const p=places[i];document.querySelector('#caption').innerHTML='<strong>'+p[0]+'</strong><p>'+p[1]+'</p>';controls.target.set(p[2],0,p[3]);camera.position.set(p[2]+p[4],p[5]*.72,p[3]+p[4]*.82)}
+places.forEach((p,i)=>{const b=document.createElement('button');b.className='place'+(i===0?' active':'');b.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';b.onclick=()=>select(i);list.appendChild(b)});
+document.querySelector('#home').onclick=()=>select(0);let wallOn=true;document.querySelector('#walls').onclick=()=>{wallOn=!wallOn;wallGroup.visible=wallOn};let labelOn=true;document.querySelector('#labels').onclick=()=>{labelOn=!labelOn;labels.forEach(x=>x.visible=labelOn)};document.querySelector('#top').onclick=()=>{controls.target.set(0,0,0);camera.position.set(0,145,.01)};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);lr.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+document.querySelector('#loading').remove();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);lr.render(scene,camera)}animate();
 </script></body></html>
