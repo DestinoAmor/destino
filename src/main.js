@@ -189,6 +189,149 @@ const returnDoor = box(hall, [0, 5, 44.8], [9, 10, .8], materials.gold);
 returnDoor.userData.action = 'castle';
 const hallLight = new THREE.PointLight(0xffc77b, 24, 75); hallLight.position.set(0, 18, 0); hall.add(hallLight);
 
+
+// --- Architectural detail pass: buttresses, facade rhythm, battlements and grounds ---
+const detailStone = new THREE.MeshStandardMaterial({ color: 0xaaa091, roughness: .88 });
+const deepStone = new THREE.MeshStandardMaterial({ color: 0x4c4b4b, roughness: .95 });
+const roofAccent = new THREE.MeshStandardMaterial({ color: 0x252b35, roughness: .78 });
+const glassWarm = new THREE.MeshStandardMaterial({ color: 0xffc878, emissive: 0xc47b35, emissiveIntensity: .72, roughness: .35 });
+const stoneArch = new THREE.MeshStandardMaterial({ color: 0x8e8579, roughness: .9 });
+
+function facadeWindow(parent, x, y, z, facing = 'front', scale = 1) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  if (facing === 'side') group.rotation.y = Math.PI / 2;
+  const w = .92 * scale, h = 2.15 * scale;
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassWarm);
+  pane.position.z = .045; group.add(pane);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .32 * scale, .16 * scale, .18 * scale), detailStone);
+  frame.position.y = h / 2; group.add(frame);
+  const sill = frame.clone(); sill.position.y = -h / 2; group.add(sill);
+  const jambA = new THREE.Mesh(new THREE.BoxGeometry(.15 * scale, h, .18 * scale), detailStone);
+  jambA.position.x = -w / 2; group.add(jambA);
+  const jambB = jambA.clone(); jambB.position.x = w / 2; group.add(jambB);
+  const mullion = new THREE.Mesh(new THREE.BoxGeometry(.075 * scale, h, .2 * scale), deepStone);
+  group.add(mullion);
+  const crossbar = new THREE.Mesh(new THREE.BoxGeometry(w, .075 * scale, .2 * scale), deepStone);
+  group.add(crossbar);
+  parent.add(group);
+}
+function buttress(parent, x, z, height, side = 1) {
+  const lower = new THREE.Mesh(new THREE.BoxGeometry(1.25, height * .58, 1.5), stoneArch);
+  lower.position.set(x, height * .29, z); parent.add(lower);
+  const upper = new THREE.Mesh(new THREE.BoxGeometry(.78, height * .32, 1.12), detailStone);
+  upper.position.set(x + side * .22, height * .73, z); upper.rotation.z = side * -.13; parent.add(upper);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(1.1, .5, 1.8), deepStone);
+  cap.position.set(x, height * .91, z); parent.add(cap);
+}
+function crenellatedRoofline(parent, x, y, z, width, depth, step = 3.2) {
+  for (let px = -width / 2; px <= width / 2; px += step) {
+    box(parent, [x + px, y + .75, z - depth / 2], [.95, 1.5, .9], detailStone);
+    box(parent, [x + px, y + .75, z + depth / 2], [.95, 1.5, .9], detailStone);
+  }
+  for (let pz = -depth / 2; pz <= depth / 2; pz += step) {
+    box(parent, [x - width / 2, y + .75, z + pz], [.9, 1.5, .95], detailStone);
+    box(parent, [x + width / 2, y + .75, z + pz], [.9, 1.5, .95], detailStone);
+  }
+}
+function spire(parent, x, y, z, height, radius = 1.4) {
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * .72, radius, height * .7, 8), detailStone);
+  shaft.position.set(x, y + height * .35, z); parent.add(shaft);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(radius * 1.35, height * .42, 8), roofAccent);
+  cap.position.set(x, y + height * .91, z); parent.add(cap);
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 8), materials.gold);
+  finial.position.set(x, y + height * 1.13, z); parent.add(finial);
+}
+function lampPost(parent, x, z) {
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, 3.8, 8), materials.dark);
+  post.position.set(x, 1.9, z); parent.add(post);
+  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.05, .85), materials.gold);
+  lantern.position.set(x, 4.15, z); parent.add(lantern);
+  const glow = new THREE.Mesh(new THREE.BoxGeometry(.55, .72, .55), glassWarm);
+  glow.position.set(x, 4.15, z); parent.add(glow);
+  const light = new THREE.PointLight(0xffbd73, 2.1, 15); light.position.set(x, 4.2, z); parent.add(light);
+}
+function makeBridge(parent) {
+  const bridge = new THREE.Group(); bridge.position.set(-91, 0, 28); parent.add(bridge);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(43, 1.4, 8), stoneArch);
+  deck.position.y = 8; bridge.add(deck);
+  for (const side of [-1, 1]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(43, 1.25, .7), detailStone);
+    rail.position.set(0, 10, side * 3.7); bridge.add(rail);
+    for (let x = -20; x <= 20; x += 5) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(.7, 2.4, .85), detailStone);
+      post.position.set(x, 9.6, side * 3.7); bridge.add(post);
+    }
+  }
+  for (let x of [-18, -9, 0, 9, 18]) {
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(3.1, .42, 8, 20, Math.PI), stoneArch);
+    arch.position.set(x, 2.1, 0); arch.rotation.z = Math.PI; bridge.add(arch);
+  }
+}
+function addCourtyardDetails(parent) {
+  // Flagstones and a central fountain give the forecourt a readable human scale.
+  for (let x = -43; x <= 43; x += 8) {
+    for (let z = 34; z <= 65; z += 7) {
+      const tile = new THREE.Mesh(new THREE.BoxGeometry(7.65, .12, 6.65), (Math.abs(x / 8 + z / 7) % 2 < 1) ? materials.path : deepStone);
+      tile.position.set(x, .08, z); parent.add(tile);
+    }
+  }
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 6.1, 1.1, 12), stoneArch);
+  basin.position.set(0, .75, 48); parent.add(basin);
+  const waterBowl = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 4.8, .12, 24), materials.water);
+  waterBowl.position.set(0, 1.34, 48); parent.add(waterBowl);
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(.5, .8, 4, 8), detailStone);
+  column.position.set(0, 3.8, 48); parent.add(column);
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(1.05, 12, 12), materials.gold);
+  orb.position.set(0, 6.1, 48); parent.add(orb);
+}
+function addGroundRidges(parent) {
+  const hillMat = new THREE.MeshStandardMaterial({ color: 0x303d3b, roughness: 1 });
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI * 2 / 12;
+    const r = 260 + (i % 3) * 26;
+    const hill = new THREE.Mesh(new THREE.IcosahedronGeometry(48 + (i % 4) * 12, 1), hillMat);
+    hill.position.set(Math.cos(a) * r, -5, Math.sin(a) * r);
+    hill.scale.set(1.8, .52 + (i % 3) * .12, 1.1);
+    parent.add(hill);
+  }
+}
+function addFacadePass() {
+  // Tall lancet windows, pilasters and roofline crenellations on the central keep.
+  for (const z of [-17.2, 17.2]) {
+    for (let x = -17; x <= 17; x += 5.7) {
+      for (let y = 9; y <= 39; y += 9.5) facadeWindow(exterior, x, y, z, 'front', y > 30 ? .82 : 1);
+    }
+    for (let x = -19; x <= 19; x += 9.5) buttress(exterior, x, z * 1.03, 42, z > 0 ? 1 : -1);
+  }
+  crenellatedRoofline(exterior, 0, 48, 0, 43, 35, 3.5);
+  for (const [x,z,h,r] of [[-42,8,58,2.1],[43,5,62,2.2],[-12,-34,50,1.8],[25,-33,54,1.9]]) {
+    spire(exterior, x, h, z, 17, r);
+  }
+  for (const x of [-55,-43,-31,31,43,55]) {
+    facadeWindow(exterior, x, 17, 23, 'front', .9);
+    facadeWindow(exterior, x, 25, 23, 'front', .72);
+  }
+}
+addFacadePass();
+addCourtyardDetails(exterior);
+addGroundRidges(exterior);
+makeBridge(exterior);
+for (const [x,z] of [[-35,79],[-22,82],[22,82],[35,79],[-70,38],[-70,62],[70,38],[70,62]]) lampPost(exterior,x,z);
+
+// A more forgiving entrance target: the portal is backed by a visible stone arch.
+const entranceArch = new THREE.Group(); entranceArch.position.set(0, 0, 76); exterior.add(entranceArch);
+for (const x of [-7,7]) {
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(1.6, 18, 2.2), detailStone);
+  pier.position.set(x, 9, 0); entranceArch.add(pier);
+}
+const archTop = new THREE.Mesh(new THREE.BoxGeometry(15.5, 2.1, 2.5), detailStone);
+archTop.position.set(0, 18.1, 0); entranceArch.add(archTop);
+for (let i=0;i<5;i++) {
+  const crest = new THREE.Mesh(new THREE.BoxGeometry(1.6,.65,2.6), materials.gold);
+  crest.position.set(-5.5+i*2.75,19.45,0); entranceArch.add(crest);
+}
+
 // Raycast selection and navigation
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
