@@ -15,7 +15,7 @@
 #start{position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#05091488,#050914dd),radial-gradient(ellipse at 50% 70%,#14364c,#050914 68%)}.startbox{width:min(520px,100%);text-align:center}.sig{font:11px ui-monospace,monospace;color:var(--cyan);letter-spacing:.35em}.startbox h1{font-size:clamp(34px,9vw,62px);letter-spacing:.08em;margin:16px 0 5px;text-shadow:0 0 32px #00cfff66}.startbox h1 span{color:var(--cyan)}.sub{font-size:12px;letter-spacing:.18em;color:#9bb9ca}.intro{font-size:13px;line-height:2;color:#bdd0dd;margin:24px auto;max-width:390px}.startbtn{border:1px solid var(--cyan);background:linear-gradient(100deg,#0a3142,#10283c);color:#eaffff;padding:14px 36px;border-radius:4px;font-size:13px;letter-spacing:.22em;box-shadow:0 0 25px #00dfff33}.tiny{font-size:10px;color:#7592a3;margin-top:18px;line-height:1.8}
 #joystick{position:fixed;z-index:6;left:22px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:112px;height:112px;border-radius:50%;border:1px solid #8cefff55;background:#07172566;display:none;touch-action:none;pointer-events:auto}#stick{position:absolute;left:35px;top:35px;width:42px;height:42px;border-radius:50%;background:#71edff55;border:1px solid #9cf7ff;box-shadow:0 0 18px #00dfff44}
 #mobileLook{position:fixed;z-index:4;right:0;top:25%;width:55%;height:55%;display:none;touch-action:none}
-@media(pointer:coarse){#joystick{display:block}.hint{max-width:48vw}.status{font-size:10px}}
+@media(pointer:coarse){#joystick{display:block}#mobileLook{display:block}.hint{max-width:48vw}.status{font-size:10px}}
 @media(max-width:420px){.brand b{font-size:16px}.top{padding:12px}.bottom{padding:0 10px}.action{padding:9px 10px;min-width:56px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
@@ -41,7 +41,7 @@ function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeo
 function line(points,color=0x27dfff,r=.045){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const o=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(12,points.length*5),r,5,false),new THREE.MeshBasicMaterial({color}));scene.add(o);return o}
 box(600,1,600,groundMat,0,-.65,0);
 const water=new THREE.Mesh(new THREE.PlaneGeometry(18,330,1,100),new THREE.MeshPhysicalMaterial({color:0x063a50,metalness:.55,roughness:.16,transparent:true,opacity:.92,clearcoat:1,emissive:0x00283c,emissiveIntensity:.7}));water.rotation.x=-Math.PI/2;water.position.set(0,.05,-75);scene.add(water);
-const road=box(25,.12,330,roadMat,0,.05,-75);road.material=roadMat;
+box(7,.12,330,roadMat,18,.05,-75);box(7,.12,330,roadMat,-18,.05,-75);
 for(let z=80;z>-235;z-=18){box(.14,.025,6,mat(0x3b7285,.2,.4,1),0,.13,z);box(.08,.03,7,neonC,-12.6,.16,z);box(.08,.03,7,neonP,12.6,.16,z)}
 // canal banks, promenades, railings
 for(const side of [-1,1]){box(4,.5,330,concrete,side*11,.3,-75);box(.22,1,330,dark,side*13,1,-75);for(let z=80;z>-235;z-=12){box(.18,.45,.18,gold,side*13,1.7,z);box(.22,.06,.22,neonC,side*13,2,z)}}
@@ -77,7 +77,7 @@ function updateCamera(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera
 function scan(){let best=null,dist=1e9;for(const p of poi){const d=camera.position.distanceTo(p.pos);if(d<dist){dist=d;best=p}}if(best&&dist<95){document.querySelector('#cardtag').textContent='CITY ARCHIVE / '+(scanned.size+1).toString().padStart(2,'0');document.querySelector('#cardtitle').textContent=best.name;document.querySelector('#cardtext').textContent=best.desc;document.querySelector('#card').classList.add('show');scanned.add(best.name);document.querySelector('#hintText').textContent='已解锁档案 '+scanned.size+' / '+poi.length+' · '+best.name}else{document.querySelector('#hintText').textContent='附近没有可识别地标，沿河岸继续探索'} }
 document.querySelector('#scan').onclick=scan;document.querySelector('#close').onclick=()=>document.querySelector('#card').classList.remove('show');
 document.querySelector('#map').onclick=()=>{camera.position.set(0,6,28);yaw=0;pitch=-.08;updateCamera();document.querySelector('#hintText').textContent='已返回秦淮河主入口'};
-document.querySelector('#enter').onclick=()=>{document.querySelector('#start').style.display='none';running=true;camera.position.set(0,3.2,58);yaw=Math.PI;updateCamera();if(!isTouch&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock()};
+document.querySelector('#enter').onclick=()=>{document.querySelector('#start').style.display='none';running=true;camera.position.set(0,3.2,58);yaw=0;updateCamera();if(!isTouch&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock()};
 document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
 document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=THREE.MathUtils.clamp(pitch,-1.25,1.25);updateCamera()}});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')scan()});addEventListener('keyup',e=>keys[e.code]=false);
