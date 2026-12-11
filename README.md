@@ -1,17 +1,17 @@
 # Hogwarts — The Living Castle
 
-A browser-based, fan-made 3D exploration prototype inspired by the idea of a living magical school. The long-term goal is a connected, explorable castle and grounds, with interiors opened progressively.
+A browser-based, fan-made 3D exploration prototype. The goal is a large, connected magical-school environment that can be explored from aerial views down to individual rooms.
 
-## Current prototype (0.1.0)
+## Current prototype (0.2.0 — visual exterior pass)
 
-- Procedurally generated 3D castle silhouette, grounds, courtyard, lake and surrounding trees.
-- Orbit camera: drag to look around, wheel to zoom.
-- Keyboard movement: WASD or arrow keys.
-- Click the glowing entrance portal to enter the Great Hall.
-- Click the golden door inside the hall to return outside.
-- Location panel and simple place navigation.
+- Procedural castle massing with a more layered silhouette, roofline crenellations, spires, buttresses and illuminated lancet windows.
+- Courtyard flagstones, central fountain, lanterns, surrounding hills, lake and a stone bridge.
+- Great Hall interior prototype with long tables, floating-candle-like lights and chandeliers.
+- Mouse orbit and wheel zoom; WASD / arrow-key camera movement.
+- Click the glowing entrance portal to enter the Great Hall; click the gold door to return.
+- Location navigation panel.
 
-> This is an early procedural-art prototype, not a film-accurate Hogwarts reconstruction. Detailed bespoke architecture, authentic room layouts, optimized assets, collision, sound, and additional interiors remain planned work.
+> This is still an early procedural blockout, not a photorealistic or film-accurate Hogwarts reconstruction. The next major step is replacing primitive forms with authored architectural modules and adding proper walkable connections, collision, sound and more interiors.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production build:
+For a production build:
 
 ```bash
 npm run build
@@ -35,8 +35,8 @@ npm run preview
 |---|---|
 | Left mouse drag | Orbit camera |
 | Mouse wheel | Zoom |
-| W / A / S / D | Move |
-| Arrow keys | Move |
+| W / A / S / D | Move camera |
+| Arrow keys | Move camera |
 | Click entrance portal | Enter the Great Hall |
 | Click gold door | Return to the grounds |
 
@@ -52,4 +52,4 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Rights and attribution
 
-This is an unofficial fan-made project and is not affiliated with or endorsed by Warner Bros., J.K. Rowling, or the rights holders of the Harry Potter franchise. Any future third-party models, textures, audio, or other assets must be original or properly licensed. Do not redistribute copyrighted film/game assets without permission.
+This is an unofficial fan-made project and is not affiliated with or endorsed by Warner Bros., J.K. Rowling, or the rights holders of the Harry Potter franchise. All future third-party models, textures, audio and other assets must be original or properly licensed. Do not redistribute copyrighted film/game assets without permission.
