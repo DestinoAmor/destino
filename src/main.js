@@ -194,7 +194,7 @@ const hallLight = new THREE.PointLight(0xffc77b, 24, 75); hallLight.position.set
 const detailStone = new THREE.MeshStandardMaterial({ color: 0xaaa091, roughness: .88 });
 const deepStone = new THREE.MeshStandardMaterial({ color: 0x4c4b4b, roughness: .95 });
 const roofAccent = new THREE.MeshStandardMaterial({ color: 0x252b35, roughness: .78 });
-const glassWarm = new THREE.MeshStandardMaterial({ color: 0xffc878, emissive: 0xc47b35, emissiveIntensity: .72, roughness: .35 });
+const glassWarm = new THREE.MeshStandardMaterial({ color: 0xffc878, emissive: 0xc47b35, emissiveIntensity: .72, roughness: .35, side: THREE.DoubleSide });
 const stoneArch = new THREE.MeshStandardMaterial({ color: 0x8e8579, roughness: .9 });
 
 function facadeWindow(parent, x, y, z, facing = 'front', scale = 1) {
