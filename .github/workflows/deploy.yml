@@ -1,11 +1,10 @@
-name: Deploy Cyber Jinling 2099 to GitHub Pages
+name: Deploy Cyber Jinling 2099
 
 on:
   push:
     branches: [main]
     paths:
-      - 'cyber-jinling-2099/**'
-      - 'cyber-jinling-2099-detail-pass.zip'
+      - 'index.html'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -19,43 +18,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Extract uploaded project archive
-        run: |
-          if [ -f cyber-jinling-2099-detail-pass.zip ]; then
-            unzip -o cyber-jinling-2099-detail-pass.zip -d .
-          fi
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Install dependencies
-        working-directory: cyber-jinling-2099
-        run: npm install
-      - name: Check project
-        working-directory: cyber-jinling-2099
-        run: npm run check
-      - name: Build
-        working-directory: cyber-jinling-2099
-        run: npm run build
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: cyber-jinling-2099/dist
-
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
